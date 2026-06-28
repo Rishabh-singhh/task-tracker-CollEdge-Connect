@@ -8,7 +8,7 @@ function App() {
   // 1. Fetch tasks from your Backend
   const fetchTasks = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/tasks');
+      const response = await fetch('https://task-tracker-colledge-connect.onrender.com/api/tasks');
       const data = await response.json();
       setTasks(data);
     } catch (error) {
@@ -26,7 +26,7 @@ function App() {
     if (!title.trim()) return;
 
     try {
-      const response = await fetch('http://localhost:5000/api/tasks', {
+      const response = await fetch('https://task-tracker-colledge-connect.onrender.com/api/tasks', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ title, description }),
@@ -43,7 +43,7 @@ function App() {
   // 3. Toggle Complete Status
   const toggleComplete = async (id, currentStatus) => {
     try {
-      const response = await fetch(`http://localhost:5000/api/tasks/${id}`, {
+      const response = await fetch(`https://task-tracker-colledge-connect.onrender.com/api/tasks/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ completed: !currentStatus }),
@@ -58,7 +58,8 @@ function App() {
   // 4. Delete a Task
   const deleteTask = async (id) => {
     try {
-      await fetch(`http://localhost:5000/api/tasks/${id}`, {
+      await fetch(`
+https://task-tracker-colledge-connect.onrender.com/api/tasks/${id}`, {
         method: 'DELETE',
       });
       setTasks(tasks.filter((task) => task._id !== id));
